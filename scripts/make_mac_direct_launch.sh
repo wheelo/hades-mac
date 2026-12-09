@@ -87,6 +87,16 @@ cd "$sup"
 # Output goes to a log, because a Finder launch has no terminal: without this an early failure is
 # invisible and the Dock icon just bounces. games/hades/scripts/run_mac.sh is the same run with a tty.
 logdir="$HOME/Library/Logs/Hades II"; mkdir -p "$logdir"
+
+# Single instance. This host maps the guest at fixed virtual addresses, so a second copy cannot map
+# them and aborts during start-up — the symptom is a Dock icon that bounces and nothing opens
+# (measured: abort in font_load_init.cold.1). Raise the running copy instead.
+if pgrep -f "$here/dmhost" >/dev/null 2>&1; then
+  echo "$(date '+%F %T') already running: raising the existing window" >>"$logdir/direct.log"
+  osascript -e 'tell application id "org.nxnative.0100a00019de0000" to activate' >/dev/null 2>&1 || true
+  exit 0
+fi
+
 exec "$here/dmhost" "$contents/Resources/dm" >>"$logdir/direct.log" 2>&1
 SCRIPT
 chmod +x "$app/Contents/MacOS/direct"

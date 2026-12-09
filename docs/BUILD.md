@@ -86,6 +86,29 @@ iOS 端升级后要做三件事（与首次安装相同）：
 3. **重推游戏数据**，路径换成新版本：`scripts/push_romfs.sh <UDID> <bundle> <.../extract/v655360/RomFS.img>`
    —— update 改了 RomFS，不推会停在旧数据上。
 
+### 同步存档（Mac ↔ iPhone）
+
+存档位置两端一致：`save/` 下的 `ProfileN.sav`，加上一个 16 字节的 `activeProfile`
+（`SGB1` + u32 长度 + `ProfileN`，它决定游戏加载第几格）。
+
+```bash
+# 把一份 Profile4.sav 装到 Mac 与 iPhone（默认源：~/Downloads/d3r/H2_1.0_100_Save by CloversDad）
+games/hades/scripts/sync_saves.sh --slot 4
+
+# 只装一端
+games/hades/scripts/sync_saves.sh --slot 4 --to ios
+games/hades/scripts/sync_saves.sh --source /path/Profile2.sav --to mac
+
+# 反过来：把手机上的存档拉回 Mac
+games/hades/scripts/sync_saves.sh --pull
+
+# 先看会做什么
+games/hades/scripts/sync_saves.sh --slot 4 --dry-run
+```
+
+脚本会先把目标 `save/` 复制到带时间戳的 `save-backups/`（手机端同样），再替换文件，
+并更新 `activeProfile` 指向该槽。**运行前请先退出游戏**（两端都要），因为存档是按事务换目录的。
+
 ### 双击没反应 / 图标一直抖动时
 
 `direct` 入口现在把输出写进 **`~/Library/Logs/Hades II/direct.log`**（Finder 启动没有终端，
