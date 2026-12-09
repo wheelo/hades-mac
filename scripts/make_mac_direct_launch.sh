@@ -50,7 +50,12 @@ if [ "$revert" = 1 ]; then
   exit 0
 fi
 
-[ "$current" = "direct" ] && { echo "already direct: $app"; exit 0; }
+# Always rewrite the entry script: its content evolves (it gained a log redirect), and re-running
+# this must pick that up. Only the Info.plist rewrite and the backup are conditional.
+if [ "$current" = "direct" ] && [ -f "$app/Contents/MacOS/direct" ] && \
+   grep -q 'direct.log' "$app/Contents/MacOS/direct" 2>/dev/null; then
+  echo "already direct with logging: $app"; exit 0
+fi
 
 # the launcher keeps the name nxnative; the bundle entry point becomes a script beside it
 if [ ! -f "$app/$backup" ]; then cp -p "$app/Contents/MacOS/nxnative" "$app/$backup"; fi
@@ -79,7 +84,10 @@ export DM_CONTROL_NACP="$contents/Resources/control.nacp"
     export DM_PSO_BUNDLE="$contents/PlugIns/PipelineArchive.bundle/Contents/Resources"
 
 cd "$sup"
-exec "$here/dmhost" "$contents/Resources/dm"
+# Output goes to a log, because a Finder launch has no terminal: without this an early failure is
+# invisible and the Dock icon just bounces. games/hades/scripts/run_mac.sh is the same run with a tty.
+logdir="$HOME/Library/Logs/Hades II"; mkdir -p "$logdir"
+exec "$here/dmhost" "$contents/Resources/dm" >>"$logdir/direct.log" 2>&1
 SCRIPT
 chmod +x "$app/Contents/MacOS/direct"
 

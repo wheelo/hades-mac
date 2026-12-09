@@ -86,6 +86,30 @@ iOS 端升级后要做三件事（与首次安装相同）：
 3. **重推游戏数据**，路径换成新版本：`scripts/push_romfs.sh <UDID> <bundle> <.../extract/v655360/RomFS.img>`
    —— update 改了 RomFS，不推会停在旧数据上。
 
+### 双击没反应 / 图标一直抖动时
+
+`direct` 入口现在把输出写进 **`~/Library/Logs/Hades II/direct.log`**（Finder 启动没有终端，
+不重定向就什么都看不到）。按这个顺序查：
+
+1. **是否已有实例在跑**——这是本机实测最常见的原因：
+
+   ```bash
+   pgrep -fl "Hades II.app/Contents/MacOS/dmhost"
+   pkill  -f  "Hades II.app/Contents/MacOS/dmhost"   # 有就杀掉，再双击
+   ```
+
+   这层把 guest 映射在固定虚拟地址上，第二个实例映射失败会在初始化阶段 abort，
+   表现就是「图标抖动一下就没了」。
+
+2. **看日志**：`tail -40 ~/Library/Logs/Hades II/direct.log`。
+   出现过 `font_load_init.cold.1` + `main+0x2a5f9c` 的 abort 栈，就是上面那条并发实例导致的。
+
+3. **一劳永逸的替代入口**（带终端输出）：
+
+   ```bash
+   games/hades/scripts/run_mac.sh --log /tmp/hades.log
+   ```
+
 两个容易忘的点：
 
 - **Mac 版重建会覆盖 `Info.plist`**，直启入口要重跑 `games/hades/scripts/make_mac_direct_launch.sh`；
