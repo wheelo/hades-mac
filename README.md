@@ -26,7 +26,8 @@ Also verified: the SDK speaks Horizon 12+ **TIPC** (`sm:` Initialize and GetServ
 list with measured counts is in [docs/PORT_STATUS.md](docs/PORT_STATUS.md); a minimal
 new-machine build with measured times and disk use is in [docs/BUILD.md](docs/BUILD.md), and the
 whole effort — including the two delivery routes and how to sign/run them — is summarised in
-[docs/PORT_REPORT.md](docs/PORT_REPORT.md).
+[docs/PORT_REPORT.md](docs/PORT_REPORT.md). What is left to do, with counts and a resume command for
+each piece, is in [docs/REMAINING_WORK.md](docs/REMAINING_WORK.md).
 
 ## What you need
 
