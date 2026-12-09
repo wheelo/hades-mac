@@ -1101,6 +1101,16 @@ static uint64_t svc_call(uint64_t number, uint64_t *r) {
                 /* arm64e stores branch pointers PAC-signed; the payload is the low 48 bits. */
                 got &= 0x0000FFFFFFFFFFFFull;
                 fprintf(stderr, "[probe] sdk+0xb7cb90 = %#llx (getter, a thunk)\n", (unsigned long long)got);
+                /* the oe dispatch path: state==2 -> slot 0xb7aa00, state==1 -> 0xb78968 */
+                const char *slot_names[] = { "b7a9f8", "b7aa00", "b78968" };
+                unsigned slot_offs[] = { 0xb7a9f8, 0xb7aa00, 0xb78968 };
+                for (int k = 0; k < 3; k++) {
+                    uint64_t v = *(uint64_t *)(base + slot_offs[k]);
+                    char w[64];
+                    describe_pc(v, w, sizeof w);
+                    fprintf(stderr, "[probe]   slot %s -> %#llx (%s)\n", slot_names[k],
+                            (unsigned long long)v, w);
+                }
                 /* the thunk at 0x62ef40 jumps through GOT 0xb76ff8, which the loader binds */
                 uint64_t impl = *(uint64_t *)(base + 0xb76ff8);
                 char implwhere[64];

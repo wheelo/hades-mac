@@ -463,6 +463,19 @@ static void seed_oe_state(void) {
     for (unsigned i = 0; i < (unsigned)runtime_module_count(); i++) {
         const Module *m = &runtime_modules()[i];
         if (strcmp(m->name, "sdk")) continue;
+        /* field layout probed from the accessors at sdk+0x13e3a0 / 0x13e400:
+         *   +0x10 flags byte, +0x14 u32 the caller tests for bit 0, +0x18 another u32, +0x28 state. */
+        const char *handle = getenv("HADES_OE_HANDLE");
+        if (handle) {
+            uint32_t *field = (uint32_t *)(m->base + 0xc02150 + 0x14);
+            uintptr_t hp = (uintptr_t)field & ~(uintptr_t)0x3FFF;
+            if (mprotect((void *)hp, 0x4000, PROT_READ | PROT_WRITE) == 0) {
+                fprintf(stderr, "[hades] oe field +0x14: %#x -> %s\n", *field, handle);
+                *field = (uint32_t)strtoul(handle, NULL, 0);
+                uint8_t *flags = m->base + 0xc02150 + 0x10;
+                *flags = 1;
+            }
+        }
         uint8_t *state = m->base + 0xc02150 + 0x28;
         uintptr_t page = (uintptr_t)state & ~(uintptr_t)0x3FFF;
         if (mprotect((void *)page, 0x4000, PROT_READ | PROT_WRITE) != 0) return;
