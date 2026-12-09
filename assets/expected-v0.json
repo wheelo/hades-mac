@@ -1,0 +1,48 @@
+{
+  "title_id": "0100A00019DE0000",
+  "display_version": "0.0.126424",
+  "program_name": "SupergiantIris",
+  "source": {
+    "container": "nsp",
+    "size": 4528902731,
+    "program_nca": "897dfed9499b8fd73c2b3705dc991b96.nca"
+  },
+  "exefs_sha256": {
+    "main": "4029a0e812c39006435375ed531a90e798a5392e7d320acb90b9ebac48b9df50",
+    "main.npdm": "41bec88fe621abc57a79e80425df5b933d44435b2f5493b9994e5a824e217fec",
+    "rtld": "2e1a6dcbc68fd82a734185322879b688652b9ae5511c2ba128664fbe69aa90fd",
+    "sdk": "7c6628ef66c1fb2eb2fc1ee68702ca206adbaaa3191495e4d1098f5b454996ca"
+  },
+  "rewritten_sha256": {
+    "rtld.patched.bin": "a2002fe730a2455004b17b89308c6feaf88f432ce77c86b12286ed28aed15055",
+    "main.patched.bin": "cdffe86822f10a9969cb5ccc6a8d10a44181424948b8b8fda1ececbeb002aa4f",
+    "sdk.patched.bin": "2e388ae0f94daf074bee09cc222ef0760933dc704841b450460e3007691f1c7f"
+  },
+  "modules": {
+    "rtld": {
+      "build_id": "2cf5725b70d9684ea3ce2ee7526c3b8458c38866000000000000000000000000",
+      "nso_sha256": "2e1a6dcbc68fd82a734185322879b688652b9ae5511c2ba128664fbe69aa90fd",
+      "imports": 2,
+      "exports": 0,
+      "needed": []
+    },
+    "main": {
+      "build_id": "5219053e5eb156be80fbb2f3037795317bea8c2f000000000000000000000000",
+      "nso_sha256": "4029a0e812c39006435375ed531a90e798a5392e7d320acb90b9ebac48b9df50",
+      "imports": 553,
+      "exports": 15,
+      "needed": [
+        "C:/Jenkins/workspace/Iris_Switch_Latest/Code/Libs/NX64/EOSSDK-Switch-Shipping.nrs",
+        "nnSdk.nss"
+      ]
+    },
+    "sdk": {
+      "build_id": "d83a56a5558798414c78ec722867a7da05eb34c9000000000000000000000000",
+      "nso_sha256": "7c6628ef66c1fb2eb2fc1ee68702ca206adbaaa3191495e4d1098f5b454996ca",
+      "imports": 8,
+      "exports": 22998,
+      "needed": []
+    }
+  },
+  "integrity": "ExeFS blocks verified by the container; RSA signatures not checked"
+}

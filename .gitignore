@@ -1,0 +1,15 @@
+# Everything the build writes holds game data or player-specific output; never commit it.
+.venv/
+probe/
+rewritten/
+build/
+game/
+translate-out/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Keys are the player's own material and must never enter the repository.
+prod.keys
+title.keys
+*.keys

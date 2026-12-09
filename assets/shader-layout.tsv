@@ -1,0 +1,90 @@
+shader	stage	var	key	uniform_slots	needed_bytes	declared_slots	declared_bytes	store_only	source
+Phantom.frag	pixel	0	00b66ee69b7fde95	1:16 2:80	96	0 1 2	65536	-	/Shaders/NVN/bin/Phantom.frag#BNSH@0x0#var0
+Displacement2D.frag	pixel	0	0120d1bc0a433822	-	0	0	65536	-	/Shaders/NVN/bin/Displacement2D.frag#BNSH@0x0#var0
+Phantom.vert	vertex	0	02d134235f7f498b	0:128 1:16	144	0 1	65536	-	/Shaders/NVN/bin/Phantom.vert#BNSH@0x0#var0
+ColorGradingLerp.frag	pixel	0	05d651ee6dc20ccc	1:16	16	0	65536	-	/Shaders/NVN/bin/ColorGradingLerp.frag#BNSH@0x0#var0
+GaussianBlur.frag	pixel	0	0851573221ea6cfa	2:240	240	0	65536	-	/Shaders/NVN/bin/GaussianBlur.frag#BNSH@0x0#var0
+YUVA.frag	pixel	0	0a1b52a157395600	-	0	0	65536	-	/Shaders/NVN/bin/YUVA.frag#BNSH@0x0#var0
+DefaultBlank.frag	pixel	0	0a3ff709aeb4d752	-	0	-	0	-	/Shaders/NVN/bin/DefaultBlank.frag#BNSH@0x0#var0
+YUVAAddColor.frag	pixel	0	0b9563a5c525a4f7	-	0	0	65536	-	/Shaders/NVN/bin/YUVAAddColor.frag#BNSH@0x0#var0
+Outline.frag	pixel	0	0d60254e46a57b8c	2:16	16	0	65536	-	/Shaders/NVN/bin/Outline.frag#BNSH@0x0#var0
+GaussianBlur.vert	vertex	0	102a3746727e5029	1:240	240	0 1	65536	-	/Shaders/NVN/bin/GaussianBlur.vert#BNSH@0x0#var0
+Desaturate.frag	pixel	0	155ec62dcd886da9	-	0	0	65536	-	/Shaders/NVN/bin/Desaturate.frag#BNSH@0x0#var0
+YUVAMaskDebug.frag	pixel	0	15bde041d415b8cb	1:16 2:48	64	0 1 2	65536	-	/Shaders/NVN/bin/YUVAMaskDebug.frag#BNSH@0x0#var0
+Outline.vert	vertex	0	175952012bc68784	0:128 1:16	144	0 1	65536	-	/Shaders/NVN/bin/Outline.vert#BNSH@0x0#var0
+Default3D.vert	vertex	0	1e59b871d956e5a3	0:80	80	0 1 2	65536	-	/Shaders/NVN/bin/Default3D.vert#BNSH@0x0#var0
+MultiplyAndLerpYRB.frag	pixel	0	21425f3e93b44a5e	2:16	16	0 1	65536	-	/Shaders/NVN/bin/MultiplyAndLerpYRB.frag#BNSH@0x0#var0
+MaskedColorChangeLit.frag	pixel	0	2234ecf1a206c06d	1:16 2:64	80	0 1 2	65536	-	/Shaders/NVN/bin/MaskedColorChangeLit.frag#BNSH@0x0#var0
+MaskedColorChangeLit.vert	vertex	0	254a73f8b7214283	0:128	128	0	65536	-	/Shaders/NVN/bin/MaskedColorChangeLit.vert#BNSH@0x0#var0
+ShadowCast3D.frag	pixel	0	2de1efb8564f02fa	1:80	80	0	65536	-	/Shaders/NVN/bin/ShadowCast3D.frag#BNSH@0x0#var0
+Lighting3DFastAlpha.frag	pixel	0	353bf2ea5a0323c4	-	0	-	0	-	/Shaders/NVN/bin/Lighting3DFastAlpha.frag#BNSH@0x0#var0
+Blit2DDepth.frag	pixel	0	3714c16053835476	-	0	-	0	-	/Shaders/NVN/bin/Blit2DDepth.frag#BNSH@0x0#var0
+Text.frag	pixel	0	381e044cfb112a83	-	0	-	0	-	/Shaders/NVN/bin/Text.frag#BNSH@0x0#var0
+Shadow3D.vert	vertex	0	38ca300e679ffba7	-	0	0 1	65536	-	/Shaders/NVN/bin/Shadow3D.vert#BNSH@0x0#var0
+YUVAMask.vert	vertex	0	3cfbb93f88ce24fc	0:128	128	0	65536	-	/Shaders/NVN/bin/YUVAMask.vert#BNSH@0x0#var0
+Distortion.frag	pixel	0	3db1c491ba7b6ff2	2:48	48	0 1	65536	-	/Shaders/NVN/bin/Distortion.frag#BNSH@0x0#var0
+Overlay2DHardwareAdd.frag	pixel	0	3e10eeba7823b4dd	-	0	0	65536	-	/Shaders/NVN/bin/Overlay2DHardwareAdd.frag#BNSH@0x0#var0
+ColorGrading.frag	pixel	0	40d2414e7d69711b	1:16	16	0	65536	-	/Shaders/NVN/bin/ColorGrading.frag#BNSH@0x0#var0
+Shroud2.frag	pixel	0	410736215a5ed337	1:32	32	0 1	65536	-	/Shaders/NVN/bin/Shroud2.frag#BNSH@0x0#var0
+Overlay2D.frag	pixel	0	42dbcb02a47502c4	-	0	-	0	-	/Shaders/NVN/bin/Overlay2D.frag#BNSH@0x0#var0
+DistanceFieldFancy.vert	vertex	0	42f68f016c9381f2	1:32	32	0 1	65536	-	/Shaders/NVN/bin/DistanceFieldFancy.vert#BNSH@0x0#var0
+DebugZ.frag	pixel	0	4570a40f26776c99	1:16	16	0 1	65536	-	/Shaders/NVN/bin/DebugZ.frag#BNSH@0x0#var0
+Thumbnail3D.vert	vertex	0	4c41035860215e19	0:64	64	0 1 2	65536	-	/Shaders/NVN/bin/Thumbnail3D.vert#BNSH@0x0#var0
+Light.vert	vertex	0	4f441f9187d9c1b3	0:128	128	0	65536	-	/Shaders/NVN/bin/Light.vert#BNSH@0x0#var0
+AddColor.frag	pixel	0	5058f3a2f05e0bf6	-	0	0	65536	-	/Shaders/NVN/bin/AddColor.frag#BNSH@0x0#var0
+AlphaMask.frag	pixel	0	54dc14fa6a0d0b3d	-	0	-	0	-	/Shaders/NVN/bin/AlphaMask.frag#BNSH@0x0#var0
+Disappear.vert	vertex	0	55893025726667d3	0:128 1:16	144	0 1	65536	-	/Shaders/NVN/bin/Disappear.vert#BNSH@0x0#var0
+SceneFade.frag	pixel	0	5715938e6de314fb	1:16	16	0	65536	-	/Shaders/NVN/bin/SceneFade.frag#BNSH@0x0#var0
+Default2D.vert	vertex	0	585b24f3628d42ed	-	0	0	65536	-	/Shaders/NVN/bin/Default2D.vert#BNSH@0x0#var0
+Shroud.vert	vertex	0	5d0736e9a1558078	0:128	128	0	65536	-	/Shaders/NVN/bin/Shroud.vert#BNSH@0x0#var0
+DistanceFieldText.vert	vertex	0	5e1e03b1fe18ad72	-	0	0	65536	-	/Shaders/NVN/bin/DistanceFieldText.vert#BNSH@0x0#var0
+Multiplicative.frag	pixel	0	5f93206484de3596	1:16	16	0	65536	-	/Shaders/NVN/bin/Multiplicative.frag#BNSH@0x0#var0
+Default2DInv.vert	vertex	0	602da5e84c9b9fd7	-	0	0	65536	-	/Shaders/NVN/bin/Default2DInv.vert#BNSH@0x0#var0
+FancyText.vert	vertex	0	60bbb69a4b411dcd	1:16	16	0 1	65536	-	/Shaders/NVN/bin/FancyText.vert#BNSH@0x0#var0
+YUVAMask.frag	pixel	0	67c6c57ab2a55a0a	1:16 2:48	64	0 1 2	65536	-	/Shaders/NVN/bin/YUVAMask.frag#BNSH@0x0#var0
+EditorOutline.frag	pixel	0	6ed9cff7efcde280	2:16	16	0	65536	-	/Shaders/NVN/bin/EditorOutline.frag#BNSH@0x0#var0
+Thumbnail3D.frag	pixel	0	74e562222e357a4d	-	0	-	0	-	/Shaders/NVN/bin/Thumbnail3D.frag#BNSH@0x0#var0
+Unlit.frag	pixel	0	778b5e906ce31e0f	-	0	-	0	-	/Shaders/NVN/bin/Unlit.frag#BNSH@0x0#var0
+AddColorMultiplyAndLerp.frag	pixel	0	7be530b1cc195b2c	2:16	16	0 1	65536	-	/Shaders/NVN/bin/AddColorMultiplyAndLerp.frag#BNSH@0x0#var0
+Default.frag	pixel	0	7cf1b7d9a4ac312a	-	0	-	0	-	/Shaders/NVN/bin/Default.frag#BNSH@0x0#var0
+RadialBlur.frag	pixel	0	800fef7e9a51f10c	1:16	16	0 1	65536	-	/Shaders/NVN/bin/RadialBlur.frag#BNSH@0x0#var0
+Lighting3D.frag	pixel	0	84123d26a641bbcb	1:16	16	0 1	65536	-	/Shaders/NVN/bin/Lighting3D.frag#BNSH@0x0#var0
+Overlay2DHardwareSub.frag	pixel	0	85a3da799d686971	-	0	0	65536	-	/Shaders/NVN/bin/Overlay2DHardwareSub.frag#BNSH@0x0#var0
+ShadowMap.frag	pixel	0	8932b3ec6cb47a5b	-	0	0	65536	-	/Shaders/NVN/bin/ShadowMap.frag#BNSH@0x0#var0
+Fade.frag	pixel	0	89a736b2558bdfcb	1:16	16	0	65536	-	/Shaders/NVN/bin/Fade.frag#BNSH@0x0#var0
+BloomCombine.frag	pixel	0	8bd6710d108c88b6	1:16	16	0 1	65536	-	/Shaders/NVN/bin/BloomCombine.frag#BNSH@0x0#var0
+ZOnly.vert	vertex	0	8eb964efef64d58e	0:128	128	0	65536	-	/Shaders/NVN/bin/ZOnly.vert#BNSH@0x0#var0
+MultiplyAndLerp.frag	pixel	0	9168db30caac6253	2:16	16	0 1	65536	-	/Shaders/NVN/bin/MultiplyAndLerp.frag#BNSH@0x0#var0
+BloomExtract.frag	pixel	0	92eb59ba5ba4c1ed	1:16	16	0	65536	-	/Shaders/NVN/bin/BloomExtract.frag#BNSH@0x0#var0
+DarkerColor2D.frag	pixel	0	96366296584d4749	-	0	0	65536	-	/Shaders/NVN/bin/DarkerColor2D.frag#BNSH@0x0#var0
+NonPremul.frag	pixel	0	99da01a4a43956e1	-	0	-	0	-	/Shaders/NVN/bin/NonPremul.frag#BNSH@0x0#var0
+GaussianBlurWithBloomExtract.frag	pixel	0	9a912e9da383d799	2:256	256	0	65536	-	/Shaders/NVN/bin/GaussianBlurWithBloomExtract.frag#BNSH@0x0#var0
+AA3D.frag	pixel	0	a4f27b9d4a0e89ad	1:16	16	0 1	65536	-	/Shaders/NVN/bin/AA3D.frag#BNSH@0x0#var0
+Default.vert	vertex	0	a57dea937fd309a7	0:128	128	0	65536	-	/Shaders/NVN/bin/Default.vert#BNSH@0x0#var0
+Lighting3DFast.frag	pixel	0	a8222dc4e0854c29	-	0	0	65536	-	/Shaders/NVN/bin/Lighting3DFast.frag#BNSH@0x0#var0
+Shroud.frag	pixel	0	a83ce5b2fde6caf2	1:16	16	0 1	65536	-	/Shaders/NVN/bin/Shroud.frag#BNSH@0x0#var0
+DistanceFieldText.frag	pixel	0	ae6e4a655d11e89f	1:16	16	0 1	65536	-	/Shaders/NVN/bin/DistanceFieldText.frag#BNSH@0x0#var0
+Default3DSprite.frag	pixel	0	b114e406f89e38a7	1:64	64	0 1	65536	-	/Shaders/NVN/bin/Default3DSprite.frag#BNSH@0x0#var0
+DistanceFieldFancy.frag	pixel	0	b1665fd487e31e55	2:48	48	0 1	65536	-	/Shaders/NVN/bin/DistanceFieldFancy.frag#BNSH@0x0#var0
+Lit.frag	pixel	0	b246044c1f067ed8	1:16	16	0 1	65536	-	/Shaders/NVN/bin/Lit.frag#BNSH@0x0#var0
+LightAndShadow.frag	pixel	0	b6ebda3fafc3a313	1:32	32	0 1	65536	-	/Shaders/NVN/bin/LightAndShadow.frag#BNSH@0x0#var0
+ZOnly.frag	pixel	0	b9c900eb1e0113fe	-	0	0	65536	-	/Shaders/NVN/bin/ZOnly.frag#BNSH@0x0#var0
+DefaultInv.vert	vertex	0	b9ede1459ecf43bd	0:128	128	0	65536	-	/Shaders/NVN/bin/DefaultInv.vert#BNSH@0x0#var0
+ColorBurn2D.frag	pixel	0	b9f419cc1a7726fa	-	0	-	0	-	/Shaders/NVN/bin/ColorBurn2D.frag#BNSH@0x0#var0
+Blit2D.frag	pixel	0	bb19c0f76de8957e	-	0	-	0	-	/Shaders/NVN/bin/Blit2D.frag#BNSH@0x0#var0
+Light.frag	pixel	0	c6debcbcf671c47d	-	0	0	65536	-	/Shaders/NVN/bin/Light.frag#BNSH@0x0#var0
+OutlineBink.frag	pixel	0	c73a9fd48874c720	2:16	16	0	65536	-	/Shaders/NVN/bin/OutlineBink.frag#BNSH@0x0#var0
+Supersample3D.frag	pixel	0	d7fdb4fffa53e834	-	0	-	0	-	/Shaders/NVN/bin/Supersample3D.frag#BNSH@0x0#var0
+FancyText.frag	pixel	0	df85791082d97fa3	2:272	272	0 1	65536	-	/Shaders/NVN/bin/FancyText.frag#BNSH@0x0#var0
+Lighting3D.vert	vertex	0	df9564a0b9ea7175	0:128	128	0	65536	-	/Shaders/NVN/bin/Lighting3D.vert#BNSH@0x0#var0
+source	stage		dm_ctl_sha16	-	0	-	0	-	source
+Shadow3D.frag	pixel	0	e101922d4aaca005	-	0	-	0	-	/Shaders/NVN/bin/Shadow3D.frag#BNSH@0x0#var0
+AddColorMultiplyAndLerpYRB.frag	pixel	0	e71decce4706f348	2:16	16	0 1	65536	-	/Shaders/NVN/bin/AddColorMultiplyAndLerpYRB.frag#BNSH@0x0#var0
+LighterColor2D.frag	pixel	0	e7eddff0dee36147	-	0	0	65536	-	/Shaders/NVN/bin/LighterColor2D.frag#BNSH@0x0#var0
+Text.vert	vertex	0	ea0e7dc8fcdded78	-	0	0	65536	-	/Shaders/NVN/bin/Text.vert#BNSH@0x0#var0
+ShadowCast3D.vert	vertex	0	f203b77d1681cc81	0:80	80	0	65536	-	/Shaders/NVN/bin/ShadowCast3D.vert#BNSH@0x0#var0
+AlphaMask.vert	vertex	0	f54b3ecef6f96a60	0:128	128	0	65536	-	/Shaders/NVN/bin/AlphaMask.vert#BNSH@0x0#var0
+Default3D.frag	pixel	0	f72073702fa4546e	3:64	64	0	65536	-	/Shaders/NVN/bin/Default3D.frag#BNSH@0x0#var0
+Disappear.frag	pixel	0	fa02a9cef59b0e6e	2:16	16	0	65536	-	/Shaders/NVN/bin/Disappear.frag#BNSH@0x0#var0
+Lighting3DFast.vert	vertex	0	febf2d05477f2d3d	0:128 1:16	144	0 1 2	65536	-	/Shaders/NVN/bin/Lighting3DFast.vert#BNSH@0x0#var0
+String.frag	pixel	0	ffafb5cc385086ed	-	0	-	0	-	/Shaders/NVN/bin/String.frag#BNSH@0x0#var0
