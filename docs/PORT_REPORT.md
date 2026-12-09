@@ -4,6 +4,7 @@
 （自研 runtime 与 nxnative 构建）。所有数字都来自本机实测，不是估计。
 
 - 目标游戏：《Hades II》Switch 版，title `0100A00019DE0000`，NACP 版本 `0.0.126424`
+  （update `0100A00019DE0800` / v655360 / 1.0.141667 也已实测可装可玩，见 [BUILD.md §3.5](BUILD.md)）
 - 本机：Apple M4 Pro / macOS 26.7.1 / Xcode 27.2 / Metal `32023.922` / iPhone 17（A17 Pro，iOS 26）
 - 硬件前提：`prod.keys` 与游戏本体均来自玩家自有转储；仓库内不含任何游戏数据
 - nxnative 参考与构建用检出：`01e621b0124e`（`build/refs/nxnative`，Git 忽略；重新拉取时建议按此 commit 对齐）

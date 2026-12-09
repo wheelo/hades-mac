@@ -50,6 +50,52 @@ make extract modules rewrite pins verify-pins check-link tables loader app \
 
 所有目标都是**幂等**的：已完成且校验通过的产物会被跳过；报错修好后重跑同一条命令即可。
 
+## 3.5 升级到 update 版本（可选）
+
+update 版（例如 `0100A00019DE0800` / v655360 / 1.0.141667）**不需要额外参数**：
+把 update 的 NSP 放在与 base 同一个文件夹里，打包脚本会自动配对（它扫描文件夹里的
+NSP，识别 base 与 update，选最高版本）。
+
+以 nxnative 那条线为例（本机实测）：
+
+```bash
+cd games/hades
+ln -s "/path/Hades II [0100A00019DE0800][v655360][Up v1.0.141667].nsp" \
+      "build/games/HadesII/Hades II [0100A00019DE0800][v655360][Up v1.0.141667].nsp"
+
+# 重打 Mac 版（会自动识别 update）
+cd build/refs/nxnative
+.venv/bin/python scripts/build_ipa_from_nsp.py \
+  "$PWD/../../games/HadesII" -k <prod.keys> --platform mac-app
+```
+
+实测差异（base v0 → update v655360）：
+
+| 项 | base v0 | update v655360 |
+|---|---|---|
+| 提取产物 | 4.2 GB | **4.6 GB / 5,262 文件**（`extract/` 下同时保留 `v0` 与 `v655360`） |
+| 着色器 | 88 个 | **55 个**（update 换了着色器集） |
+| 游戏内 SDK | `nnSdk-19_3_9` | **`nnSdk-20_5_15`**（日志里可核对） |
+| Mac app 体积 | 4.4 GB | 4.8 GB |
+| iOS 游戏数据 | 4.2 GB | **4.96 GB**（必须重推） |
+
+iOS 端升级后要做三件事（与首次安装相同）：
+
+1. `--platform ios --romfs separate --prepare-xcode --team-id <TEAM> --bundle-id <BUNDLE>` 重新准备工程；
+2. `xcodebuild ... -allowProvisioningUpdates build` + `devicectl device install app`；
+3. **重推游戏数据**，路径换成新版本：`scripts/push_romfs.sh <UDID> <bundle> <.../extract/v655360/RomFS.img>`
+   —— update 改了 RomFS，不推会停在旧数据上。
+
+两个容易忘的点：
+
+- **Mac 版重建会覆盖 `Info.plist`**，直启入口要重跑 `games/hades/scripts/make_mac_direct_launch.sh`；
+- **iOS 首次启动会停在启动器设置页**，可以用 `Documents/env.txt` 关掉：写入
+  `DM_LAUNCHER=0`（顺带 `DM_SHOW_FPS=1` 显示帧率）。
+
+> 注意：本仓库**自研**那条线（`probe/`、`rewritten/`、`assets/expected-v0.json`）固定针对 **base v0**。
+> 升级 update 不会动它，`make verify-pins` 仍按 base 校验；若要改成针对 update，需要重新
+> `make extract modules rewrite pins` 并换一份 pin。
+
 ## 4. 实测耗时（M4 Pro，macOS 26.7.1，页缓存已热）
 
 | 步骤 | 目标 | 实测 | 产物 | 占盘 |
